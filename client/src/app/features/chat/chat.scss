@@ -1,0 +1,91 @@
+section {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 4rem;
+}
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+
+  &__user-list {
+    background-color: #f5f5f5;
+    padding: 1rem;
+    border-radius: 8px;
+  }
+
+  &__user-list-title {
+    margin-bottom: 0.5rem;
+  }
+
+  &__user-items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  &__user-item {
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    &--selected {
+      background-color: #d6eaff;
+    }
+  }
+
+  &__status {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: gray;
+
+    &--online {
+      background-color: green;
+    }
+  }
+
+  &__box {
+    background-color: #eaf1ff;
+    padding: 1rem;
+    border-radius: 8px;
+  }
+
+  &__box-title {
+    margin-bottom: 0.5rem;
+  }
+
+  &__messages {
+    max-height: 400px;
+    overflow-y: auto;
+    background-color: #ffffff;
+    padding: 0.5rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+  }
+
+  &__me-label {
+    font-weight: bold;
+    color: #0077cc;
+    margin-right: 4px;
+  }
+
+
+  &__input-group {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  &__input {
+    flex: 1;
+  }
+
+  &__send-btn {
+    padding: 0.5rem 1rem;
+  }
+}

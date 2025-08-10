@@ -1,0 +1,48 @@
+<section>
+  <h2>Welcome, {{ userName }}</h2>
+  <button (click)="onLogOut()">Log Out</button>
+
+  <div class="chat">
+    <div class="chat__user-list">
+      <h3 class="chat__user-list-title">All Users</h3>
+      <ul class="chat__user-items">
+        @for (user of otherUsers; track user) {
+        <li class="chat__user-item" (click)="selectUser(user)"
+          [class.chat__user-item--selected]="selectedUserSignal() === user">
+          <span class="chat__status" [class.chat__status--online]="isUserOnline(user)"></span>
+          <span>{{ user }}</span>
+        </li>
+        }
+      </ul>
+    </div>
+
+    @let user = selectedUserSignal();
+    @if (user) {
+    <div class="chat__box">
+      <h3 class="chat__box-title">Chat with {{ user }}</h3>
+
+      <div class="chat__messages">
+        @for (msg of getDisplayMessages(user); track msg.content) {
+        <p>
+          @if (msg.isSelf) {
+          <span class="chat__me-label">{{ msg.label }}</span>{{ msg.content }}
+          } @else {
+          {{ msg.content }}
+          }
+        </p>
+        }
+      </div>
+
+      <div class="chat__input-group">
+        <input [(ngModel)]="messageMap[user]" (input)="onTyping(user)" (keydown.enter)="sendMessage(user)"
+          placeholder="Type message..." class="chat__input" />
+        <button class="chat__send-btn" (click)="sendMessage(user)">Send</button>
+      </div>
+
+      @if (isUserTypingComputed()) {
+      <p><em>{{ user }} is typing...</em></p>
+      }
+    </div>
+    }
+  </div>
+</section>
